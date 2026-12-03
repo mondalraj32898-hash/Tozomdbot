@@ -1,0 +1,397 @@
+<script>
+const CONFIG = {
+  brandName: "SUMAN BOT",
+  bannerImageUrl: "https://i.postimg.cc/c43HmKzL/c6eacaadc85d23c3895010af7564fe42.jpg",
+  ownerNumber: "919242037146",
+  ownerName: "SUMAN",
+  channelLink: "https://whatsapp.com/channel/0029Vb8s0RrAYlUHzebZuf20",
+  backendUrl: "https://md-production-b1458bbf.up.railway.app"
+};
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <title>Pairing Portal</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b12;
+      --panel: rgba(17, 23, 35, .88);
+      --panel-soft: #111827;
+      --line: rgba(148, 163, 184, .15);
+      --text: #f4f7fb;
+      --muted: #8c98aa;
+      --accent: #8b5cf6;
+      --accent-2: #5b8cff;
+      --green: #35d49a;
+      --red: #ff6b7a;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 36px;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(91, 140, 255, .18), transparent 48%),
+        radial-gradient(ellipse at 100% 45%, rgba(139, 92, 246, .10), transparent 38%),
+        var(--bg);
+    }
+    button, input { font: inherit; }
+    .shell { width: 100%; max-width: 520px; margin: 0 auto; }
+    .topline { display:flex; align-items:center; justify-content:space-between; margin: 0 2px 25px; }
+    .brand { display:flex; align-items:center; gap:11px; min-width:0; }
+    .brand-logo {
+      width: 46px; height: 46px; flex: 0 0 46px; border-radius: 14px;
+      display: block; object-fit: cover; border: 1px solid rgba(255,255,255,.14);
+      background: #111827; box-shadow: 0 8px 26px rgba(112, 94, 245, .22);
+    }
+    .brand-name { font-size: 15px; font-weight: 800; letter-spacing: .075em; overflow-wrap:anywhere; }
+    .status {
+      display:flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid var(--line);
+      border-radius:999px; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.04em;
+      background:rgba(17, 23, 35, .7); white-space:nowrap;
+    }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:var(--red); box-shadow:0 0 12px currentColor; }
+    .status.online .status-dot { background:var(--green); }
+    .hero { text-align:center; margin: 32px 0 25px; }
+    .eyebrow { color:#a99aff; font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:11px 0 9px; font-size:clamp(29px, 8vw, 39px); line-height:1.08; letter-spacing:-.045em; }
+    .hero p { margin:0 auto; max-width:340px; color:var(--muted); font-size:13px; line-height:1.7; }
+    .owner { margin-top:13px; color:#aab5c6; font-size:11px; }
+    .owner strong { color:#e8eaff; font-weight:700; }
+    .stats {
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin:25px 0 17px;
+    }
+    .stat {
+      min-height:82px; padding:15px 15px 13px; border:1px solid var(--line); border-radius:17px;
+      background:linear-gradient(145deg, rgba(22,30,46,.9), rgba(13,18,29,.88));
+    }
+    .stat-label { color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .stat-value { margin-top:8px; font-size:23px; font-weight:800; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+    .card {
+      padding:22px; border:1px solid rgba(148,163,184,.17); border-radius:var(--radius);
+      background:linear-gradient(155deg, rgba(20,27,41,.96), rgba(13,18,29,.97));
+      box-shadow:0 22px 70px rgba(0,0,0,.28);
+    }
+    .card-heading { display:flex; align-items:center; gap:11px; margin-bottom:7px; }
+    .heading-icon {
+      width:36px; height:36px; display:grid; place-items:center; border-radius:12px;
+      background:rgba(139,92,246,.15); color:#b8a5ff; font-size:17px;
+    }
+    h2 { margin:0; font-size:17px; letter-spacing:-.02em; }
+    .card-sub { margin:0 0 21px 47px; color:var(--muted); font-size:11px; line-height:1.55; }
+    label { display:block; margin:0 0 8px; color:#cbd5e1; font-size:11px; font-weight:700; }
+    .phone-row { display:grid; grid-template-columns:100px minmax(0,1fr); gap:9px; }
+    .field {
+      width:100%; height:51px; padding:0 14px; border:1px solid rgba(148,163,184,.2);
+      border-radius:13px; outline:none; color:var(--text); background:#0b111c;
+      font-size:14px; transition:border-color .2s, box-shadow .2s;
+    }
+    .field:focus { border-color:rgba(139,92,246,.8); box-shadow:0 0 0 3px rgba(139,92,246,.13); }
+    .field::placeholder { color:#596579; }
+    .hint { margin:9px 0 17px; color:#718096; font-size:10px; line-height:1.5; }
+    .primary {
+      width:100%; min-height:51px; border:0; border-radius:14px; color:white; cursor:pointer;
+      font-size:13px; font-weight:800; letter-spacing:.015em;
+      background:linear-gradient(105deg, #7655ed, #477ff1);
+      box-shadow:0 10px 25px rgba(91,108,235,.22); transition:transform .15s, opacity .15s;
+    }
+    .primary:active { transform:scale(.985); }
+    .primary:disabled { cursor:wait; opacity:.58; }
+    .result {
+      display:none; margin-top:17px; padding:17px; text-align:center; border-radius:16px;
+      border:1px solid rgba(53,212,154,.23); background:rgba(20,83,65,.13);
+    }
+    .result.show { display:block; }
+    .result-label { color:#8fd9bd; font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .pair-code { margin:10px 0 12px; font-size:clamp(27px, 8vw, 34px); font-weight:900; letter-spacing:.12em; font-variant-numeric:tabular-nums; }
+    .result-bottom { display:flex; align-items:center; justify-content:center; gap:13px; flex-wrap:wrap; }
+    .countdown { color:#a7b5c6; font-size:11px; font-variant-numeric:tabular-nums; }
+    .copy {
+      border:1px solid rgba(143,217,189,.28); border-radius:9px; padding:8px 12px;
+      color:#b7f2db; background:rgba(53,212,154,.08); font-size:11px; font-weight:800; cursor:pointer;
+    }
+    .message {
+      display:none; margin-top:14px; padding:11px 13px; border-radius:12px;
+      color:#ffb9c0; background:rgba(255,107,122,.09); border:1px solid rgba(255,107,122,.18);
+      font-size:11px; line-height:1.5;
+    }
+    .message.show { display:block; }
+    .channel-wrap { margin-top:17px; text-align:center; }
+    .channel {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px;
+      padding:0 17px; border:1px solid var(--line); border-radius:13px; color:#d8d3ff;
+      background:rgba(139,92,246,.08); text-decoration:none; font-size:11px; font-weight:800;
+    }
+    footer { margin-top:24px; text-align:center; color:#5f6b7e; font-size:10px; }
+    .toast {
+      position:fixed; left:50%; bottom:22px; z-index:5; width:max-content; max-width:calc(100% - 32px);
+      padding:12px 16px; border:1px solid var(--line); border-radius:12px; color:#f4f7fb;
+      background:#182235; box-shadow:0 12px 35px rgba(0,0,0,.4); font-size:12px;
+      opacity:0; transform:translate(-50%, 12px); pointer-events:none; transition:.22s;
+    }
+    .toast.show { opacity:1; transform:translate(-50%, 0); }
+    @media (max-width:360px) {
+      body { padding:20px 12px 28px; }
+      .card { padding:18px; }
+      .phone-row { grid-template-columns:88px minmax(0,1fr); }
+      .brand-name { font-size:13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topline">
+      <div class="brand">
+        <img class="brand-logo" id="brandLogo" alt="Brand logo">
+        <div class="brand-name" id="brandName"></div>
+      </div>
+      <div class="status" id="apiStatus" aria-live="polite">
+        <span class="status-dot"></span><span id="statusText">Checking</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Secure device connection</div>
+      <h1>WhatsApp Pairing</h1>
+      <p>Connect your WhatsApp account with a simple pairing code. Fast, clear and straightforward.</p>
+      <div class="owner">Managed by <strong id="ownerName"></strong></div>
+    </section>
+
+    <section class="stats" aria-label="Live server statistics">
+      <div class="stat"><div class="stat-label">Total users</div><div class="stat-value" id="totalUsers">—</div></div>
+      <div class="stat"><div class="stat-label">Connected sessions</div><div class="stat-value" id="activeSessions">—</div></div>
+      <div class="stat"><div class="stat-label">New today</div><div class="stat-value" id="dailyNew">—</div></div>
+      <div class="stat"><div class="stat-label">Total paired</div><div class="stat-value" id="totalPaired">—</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-heading">
+        <div class="heading-icon" aria-hidden="true">⌁</div>
+        <h2>Get your pairing code</h2>
+      </div>
+      <p class="card-sub">Enter your WhatsApp number with its country code to generate a connection code.</p>
+
+      <form id="pairForm" novalidate>
+        <label for="countryCode">Phone number</label>
+        <div class="phone-row">
+          <input class="field" id="countryCode" type="tel" inputmode="numeric" value="92" aria-label="Country code" maxlength="5">
+          <input class="field" id="phoneNumber" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Phone number" aria-label="Phone number" maxlength="18" required>
+        </div>
+        <p class="hint">Include your country calling code. Spaces, plus signs and dashes are automatically removed.</p>
+        <button class="primary" id="pairButton" type="submit">Get Pairing Code</button>
+      </form>
+
+      <div class="message" id="inlineMessage" role="alert"></div>
+      <div class="result" id="pairResult" aria-live="polite">
+        <div class="result-label">Your pairing code</div>
+        <div class="pair-code" id="pairCode">••••-••••</div>
+        <div class="result-bottom">
+          <span class="countdown" id="countdown">Expires in 02:00</span>
+          <button class="copy" id="copyButton" type="button">Copy code</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="channel-wrap">
+      <a class="channel" id="channelLink" target="_blank" rel="noopener noreferrer">Join official channel <span aria-hidden="true">↗</span></a>
+    </div>
+    <footer>Pairing service · Live server statistics</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const apiBase = CONFIG.backendUrl.replace(/\/+$/, "");
+    let countdownInterval = null;
+    let toastTimeout = null;
+    let currentCode = "";
+
+    $("brandName").textContent = CONFIG.brandName;
+    $("brandLogo").src = CONFIG.bannerImageUrl;
+    $("ownerName").textContent = CONFIG.ownerName;
+    $("channelLink").href = CONFIG.channelLink;
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function showMessage(message) {
+      const box = $("inlineMessage");
+      box.textContent = message;
+      box.classList.add("show");
+    }
+
+    function clearMessage() {
+      $("inlineMessage").textContent = "";
+      $("inlineMessage").classList.remove("show");
+    }
+
+    async function checkHealth() {
+      const status = $("apiStatus");
+      try {
+        const response = await fetch(`${apiBase}/api/health`, { method: "GET", headers: { "Content-Type": "application/json" } });
+        const data = await response.json();
+        const online = response.ok && data.status === "ok";
+        status.classList.toggle("online", online);
+        $("statusText").textContent = online ? "ONLINE" : "OFFLINE";
+      } catch {
+        status.classList.remove("online");
+        $("statusText").textContent = "OFFLINE";
+      }
+    }
+
+    async function loadStats() {
+      try {
+        const response = await fetch(`${apiBase}/api/stats`, { method: "GET", headers: { "Content-Type": "application/json" } });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!data.ok) return;
+        $("totalUsers").textContent = formatStat(data.totalUsers);
+        $("activeSessions").textContent = formatStat(data.activeSessions);
+        $("dailyNew").textContent = formatStat(data.dailyNew);
+        $("totalPaired").textContent = formatStat(data.totalPaired);
+      } catch {
+        // Keep the last successfully displayed statistics.
+      }
+    }
+
+    function formatStat(value) {
+      return Number.isFinite(Number(value)) ? Number(value).toLocaleString() : "—";
+    }
+
+    function startCountdown(seconds) {
+      clearInterval(countdownInterval);
+      let remaining = Math.max(0, Math.floor(Number(seconds) || 0));
+      $("pairResult").classList.add("show");
+
+      const update = () => {
+        const mins = Math.floor(remaining / 60);
+        const secs = remaining % 60;
+        $("countdown").textContent = remaining > 0
+          ? `Expires in ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`
+          : "Code expired — request a new one";
+        if (remaining <= 0) {
+          clearInterval(countdownInterval);
+          return;
+        }
+        remaining -= 1;
+      };
+      update();
+      countdownInterval = setInterval(update, 1000);
+    }
+
+    function prettyCode(code) {
+      const clean = String(code || "").replace(/[^a-z0-9]/gi, "").toUpperCase();
+      return clean.length === 8 ? `${clean.slice(0, 4)}-${clean.slice(4)}` : clean;
+    }
+
+    $("pairForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearMessage();
+      $("pairResult").classList.remove("show");
+
+      const countryCode = $("countryCode").value.replace(/\D/g, "");
+      const localNumber = $("phoneNumber").value.replace(/\D/g, "");
+      const number = `${countryCode}${localNumber}`;
+
+      if (!/^\d{10,15}$/.test(number)) {
+        showMessage("Please enter a valid phone number containing 10 to 15 digits, including the country code.");
+        return;
+      }
+
+      const button = $("pairButton");
+      button.disabled = true;
+      button.textContent = "Generating...";
+
+      try {
+        const response = await fetch(`${apiBase}/api/pair`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            number,
+            brand: {
+              name: CONFIG.brandName,
+              banner: CONFIG.bannerImageUrl,
+              owner: CONFIG.ownerNumber,
+              ownerName: CONFIG.ownerName,
+              channel: CONFIG.channelLink
+            }
+          })
+        });
+
+        let data;
+        try {
+          data = await response.json();
+        } catch {
+          throw new Error("The server returned an invalid response. Please try again.");
+        }
+
+        if (!response.ok) {
+          if (response.status === 429) {
+            throw new Error(data.error || "A pairing is already in progress. Please wait a moment.");
+          }
+          if (response.status === 503) {
+            throw new Error(data.error || "Pairing capacity is full. Please try again later.");
+          }
+          if (response.status === 400) {
+            throw new Error(data.error || "Invalid phone number. Please check and try again.");
+          }
+          if (response.status === 500) {
+            throw new Error(data.error || "Could not generate a pairing code. Please try again.");
+          }
+          throw new Error(data.error || "Could not generate a pairing code. Please try again.");
+        }
+
+        if (!data.code) throw new Error("The server did not return a pairing code. Please try again.");
+        currentCode = String(data.code).replace(/[^a-z0-9]/gi, "").toUpperCase();
+        $("pairCode").textContent = prettyCode(currentCode);
+        startCountdown(data.expiresIn);
+        showToast("Pairing code generated successfully.");
+      } catch (error) {
+        const message = error instanceof TypeError
+          ? "Could not reach server, please try again."
+          : (error.message || "Could not reach server, please try again");
+        showMessage(message);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Get Pairing Code";
+      }
+    });
+
+    $("copyButton").addEventListener("click", async () => {
+      if (!currentCode) return;
+      try {
+        await navigator.clipboard.writeText(currentCode);
+        showToast("Pairing code copied.");
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = currentCode;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        const copied = document.execCommand("copy");
+        temp.remove();
+        showToast(copied ? "Pairing code copied." : "Unable to copy. Please copy the code manually.");
+      }
+    });
+
+    checkHealth();
+    loadStats();
+    setInterval(loadStats, 30000);
+    setInterval(checkHealth, 30000);
+  </script>
+</body>
+</html>
